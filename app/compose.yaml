@@ -1,0 +1,16 @@
+services:
+  proxy:
+    image: nginx:1.30.8-alpine
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+    - "10.77.30.10:80:80"
+    volumes:
+    - ./proxy/conf.d:/etc/nginx/conf.d:ro
+    - ./proxy/errors:/srv/errors:ro
+
+  web:
+    build: ./web
+    restart: unless-stopped

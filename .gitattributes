@@ -1,0 +1,9 @@
+# Normalize text files for Linux compatibility
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary

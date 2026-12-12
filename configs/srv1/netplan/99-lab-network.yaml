@@ -1,0 +1,11 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens3:
+      dhcp4: false
+      addresses:
+        - 10.77.30.10/24
+      routes:
+        - to: default
+          via: 10.77.30.1

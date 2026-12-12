@@ -1,0 +1,25 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens3:
+      dhcp4: false
+  vlans:
+    vlan10:
+      id: 10
+      link: ens3
+      addresses:
+        - 10.77.10.1/24
+    vlan20:
+      id: 20
+      link: ens3
+      addresses:
+        - 10.77.20.1/24
+    vlan30:
+      id: 30
+      link: ens3
+      addresses:
+        - 10.77.30.1/24
+      nameservers:
+        addresses:
+        - 10.77.30.10

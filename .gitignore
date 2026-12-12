@@ -1,0 +1,52 @@
+# Private backups and archives
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sha256
+SHA256SUMS
+backups/
+
+# Credentials and SSH keys
+.env
+.env.*
+!.env.example
+.ssh/
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+ssh-cloudlab*
+authorized_keys
+known_hosts
+secrets/
+credentials/
+
+# Virtual machine files
+*.qcow2
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.vmem
+*.vmss
+*.iso
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.pcap
+*.pcapng
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
