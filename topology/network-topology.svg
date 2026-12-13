@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="730" viewBox="0 0 1280 730" role="img" aria-labelledby="title desc">
+<title id="title">Network topology</title>
+<desc id="desc">Pre-backup topology. R1 routes VLANs 10, 20 and 30 through SW1. PC1 is in VLAN 10, PC2 and PC3 are in VLAN 20, and SRV1 is in VLAN 30.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="730" rx="0" fill="#F4F7FB" stroke="none"/>
+<text x="48" y="50" font-size="15" text-anchor="start" font-weight="700" fill="#174CA0">CLOUD OPERATIONS LAB  /  FIGURE 01</text>
+<text x="48" y="105" font-size="46" text-anchor="start" font-weight="700" fill="#13253D">Network topology</text>
+<text x="48" y="142" font-size="19" text-anchor="start" font-weight="400" fill="#435870">Pre-backup acceptance baseline · Logical view of the GNS3 lab</text>
+<rect x="48" y="170" width="1184" height="99" rx="12" fill="#172D46" stroke="none"/>
+<text x="72" y="208" font-size="28" text-anchor="start" font-weight="700" fill="#FFFFFF">R1 · Ubuntu Server</text>
+<text x="72" y="242" font-size="18" text-anchor="start" font-weight="400" fill="#FFFFFF">Router-on-a-stick · nftables firewall · Kea DHCP for VLANs 10 and 20</text>
+<polyline points="640,269 640,336" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="640" cy="269" r="4" fill="#174CA0"/>
+<text x="659" y="297" font-size="16" text-anchor="start" font-weight="700" fill="#174CA0">ens3 ↔ Ethernet3</text>
+<text x="659" y="320" font-size="16" text-anchor="start" font-weight="400" fill="#435870">802.1Q trunk · tagged VLANs 10, 20, 30 · native VLAN 1</text>
+<rect x="48" y="336" width="1184" height="61" rx="12" fill="#172D46" stroke="none"/>
+<text x="72" y="375" font-size="24" text-anchor="start" font-weight="700" fill="#FFFFFF">SW1</text>
+<text x="136" y="375" font-size="17" text-anchor="start" font-weight="400" fill="#FFFFFF">GNS3 Ethernet switch</text>
+<rect x="48" y="456" width="276" height="205" rx="12" fill="#FFFFFF" stroke="#CDD8E5"/>
+<text x="64" y="486" font-size="17" text-anchor="start" font-weight="700" fill="#174CA0">VLAN 10  /  10.77.10.0/24</text>
+<text x="64" y="514" font-size="16" text-anchor="start" font-weight="400" fill="#435870">R1 gateway  10.77.10.1</text>
+<rect x="348" y="456" width="584" height="205" rx="12" fill="#FFFFFF" stroke="#CDD8E5"/>
+<text x="364" y="486" font-size="17" text-anchor="start" font-weight="700" fill="#174CA0">VLAN 20  /  10.77.20.0/24</text>
+<text x="364" y="514" font-size="16" text-anchor="start" font-weight="400" fill="#435870">R1 gateway  10.77.20.1</text>
+<rect x="956" y="456" width="276" height="205" rx="12" fill="#FFFFFF" stroke="#CDD8E5"/>
+<text x="972" y="486" font-size="17" text-anchor="start" font-weight="700" fill="#174CA0">VLAN 30  /  10.77.30.0/24</text>
+<text x="972" y="514" font-size="16" text-anchor="start" font-weight="400" fill="#435870">R1 gateway  10.77.30.1</text>
+<polyline points="186,397 186,456" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="186" cy="397" r="4" fill="#174CA0"/>
+<rect x="106" y="414" width="160" height="25" rx="6" fill="#E9F1FF" stroke="none"/>
+<text x="186" y="432" font-size="14" text-anchor="middle" font-weight="700" fill="#174CA0">Ethernet0 · access</text>
+<rect x="64" y="528" width="244" height="116" rx="8" fill="#F4F7FB" stroke="none"/>
+<text x="78" y="557" font-size="21" text-anchor="start" font-weight="700" fill="#13253D">PC1</text>
+<text x="78" y="582" font-size="18" text-anchor="start" font-weight="700" fill="#13253D">10.77.10.10</text>
+<text x="78" y="606" font-size="15" text-anchor="start" font-weight="400" fill="#435870">VPCS client</text>
+<text x="78" y="627" font-size="15" text-anchor="start" font-weight="400" fill="#435870">DHCP reservation</text>
+<polyline points="486,397 486,456" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="486" cy="397" r="4" fill="#174CA0"/>
+<rect x="406" y="414" width="160" height="25" rx="6" fill="#E9F1FF" stroke="none"/>
+<text x="486" y="432" font-size="14" text-anchor="middle" font-weight="700" fill="#174CA0">Ethernet1 · access</text>
+<rect x="364" y="528" width="244" height="116" rx="8" fill="#F4F7FB" stroke="none"/>
+<text x="378" y="557" font-size="21" text-anchor="start" font-weight="700" fill="#13253D">PC2</text>
+<text x="378" y="582" font-size="18" text-anchor="start" font-weight="700" fill="#13253D">10.77.20.10</text>
+<text x="378" y="606" font-size="15" text-anchor="start" font-weight="400" fill="#435870">VPCS client</text>
+<text x="378" y="627" font-size="15" text-anchor="start" font-weight="400" fill="#435870">DHCP reservation</text>
+<polyline points="794,397 794,456" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="794" cy="397" r="4" fill="#174CA0"/>
+<rect x="714" y="414" width="160" height="25" rx="6" fill="#E9F1FF" stroke="none"/>
+<text x="794" y="432" font-size="14" text-anchor="middle" font-weight="700" fill="#174CA0">Ethernet4 · access</text>
+<rect x="672" y="528" width="244" height="116" rx="8" fill="#F4F7FB" stroke="none"/>
+<text x="686" y="557" font-size="21" text-anchor="start" font-weight="700" fill="#13253D">PC3</text>
+<text x="686" y="582" font-size="18" text-anchor="start" font-weight="700" fill="#13253D">10.77.20.100</text>
+<text x="686" y="606" font-size="15" text-anchor="start" font-weight="400" fill="#435870">VPCS client</text>
+<text x="686" y="627" font-size="15" text-anchor="start" font-weight="400" fill="#435870">Observed DHCP lease</text>
+<polyline points="1094,397 1094,456" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1094" cy="397" r="4" fill="#174CA0"/>
+<rect x="1014" y="414" width="160" height="25" rx="6" fill="#E9F1FF" stroke="none"/>
+<text x="1094" y="432" font-size="14" text-anchor="middle" font-weight="700" fill="#174CA0">Ethernet2 · access</text>
+<rect x="972" y="528" width="244" height="116" rx="8" fill="#F4F7FB" stroke="none"/>
+<text x="986" y="557" font-size="21" text-anchor="start" font-weight="700" fill="#13253D">SRV1</text>
+<text x="986" y="582" font-size="18" text-anchor="start" font-weight="700" fill="#13253D">10.77.30.10</text>
+<text x="986" y="606" font-size="15" text-anchor="start" font-weight="400" fill="#435870">dnsmasq DNS · Docker host</text>
+<text x="986" y="627" font-size="15" text-anchor="start" font-weight="400" fill="#435870">Static IP · NGINX web stack</text>
+<text x="48" y="703" font-size="15" text-anchor="start" font-weight="400" fill="#435870">Ethernet numbers refer to SW1 ports in the saved GNS3 project. This figure does not attest to post-backup restoration.</text>
+</g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="780" viewBox="0 0 1320 780" role="img" aria-labelledby="title desc">
+<title id="title">DNS and HTTP request flow</title>
+<desc id="desc">A client resolves web.lab.test via R1 and the SRV1 DNS service. Then HTTP passes through the R1 firewall to SRV1 port 80, the NGINX proxy, and the private web backend on port 8080. DNS and HTTP responses travel back toward the client.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1320" height="780" rx="0" fill="#F4F7FB" stroke="none"/>
+<text x="48" y="50" font-size="15" text-anchor="start" font-weight="700" fill="#174CA0">CLOUD OPERATIONS LAB  /  FIGURE 02</text>
+<text x="48" y="105" font-size="46" text-anchor="start" font-weight="700" fill="#13253D">DNS and HTTP request flow</text>
+<text x="48" y="142" font-size="19" text-anchor="start" font-weight="400" fill="#435870">Pre-backup acceptance baseline · Client VLANs 10 and 20 to services on VLAN 30</text>
+<rect x="48" y="169" width="1224" height="244" rx="12" fill="#FFFFFF" stroke="#CDD8E5"/>
+<rect x="48" y="437" width="1224" height="280" rx="12" fill="#FFFFFF" stroke="#CDD8E5"/>
+<text x="68" y="199" font-size="16" text-anchor="start" font-weight="700" fill="#087168">01  /  RESOLVE THE NAME</text>
+<text x="68" y="468" font-size="16" text-anchor="start" font-weight="700" fill="#174CA0">02  /  REQUEST THE PAGE</text>
+<rect x="69" y="220" width="176" height="60" rx="8" fill="#F4F7FB" stroke="#CDD8E5"/>
+<text x="157" y="245" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">Client</text>
+<text x="157" y="266" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">VLAN 10 / 20</text>
+<polyline points="157,280 157,389" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="319" y="220" width="182" height="60" rx="8" fill="#F4F7FB" stroke="#CDD8E5"/>
+<text x="410" y="245" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">R1 firewall</text>
+<text x="410" y="266" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">Allows UDP/TCP 53</text>
+<polyline points="410,280 410,389" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="566" y="220" width="186" height="60" rx="8" fill="#E5F5F1" stroke="#CDD8E5"/>
+<text x="659" y="245" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">SRV1 · dnsmasq</text>
+<text x="659" y="266" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">10.77.30.10:53</text>
+<polyline points="659,280 659,389" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="157,321 659,321" fill="none" stroke="#087168" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="659,321 649.1,325.78 649.1,316.22" fill="#087168"/>
+<polyline points="659,377 157,377" fill="none" stroke="#087168" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="157,377 166.9,372.22 166.9,381.78" fill="#087168"/>
+<text x="283" y="311" font-size="15" text-anchor="middle" font-weight="700" fill="#087168">A query: web.lab.test</text>
+<text x="534" y="367" font-size="15" text-anchor="middle" font-weight="700" fill="#087168">A answer: 10.77.30.10</text>
+<rect x="806" y="220" width="419" height="169" rx="10" fill="#E5F5F1" stroke="none"/>
+<text x="832" y="258" font-size="22" text-anchor="start" font-weight="700" fill="#13253D">DNS returns the server IP</text>
+<text x="832" y="290" font-size="17" text-anchor="start" font-weight="400" fill="#435870">The client uses it for the next connection.</text>
+<text x="832" y="318" font-size="17" text-anchor="start" font-weight="400" fill="#435870">The DNS service runs on SRV1,</text>
+<text x="832" y="343" font-size="17" text-anchor="start" font-weight="400" fill="#435870">outside the Docker network.</text>
+<rect x="782" y="490" width="469" height="206" rx="10" fill="#E9F1FF" stroke="#CDD8E5"/>
+<text x="801" y="515" font-size="14" text-anchor="start" font-weight="700" fill="#174CA0">SRV1  /  DOCKER COMPOSE NETWORK</text>
+<rect x="69" y="529" width="176" height="60" rx="8" fill="#F4F7FB" stroke="#CDD8E5"/>
+<text x="157" y="554" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">Client</text>
+<text x="157" y="575" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">VLAN 10 / 20</text>
+<polyline points="157,589 157,683" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="319" y="529" width="182" height="60" rx="8" fill="#F4F7FB" stroke="#CDD8E5"/>
+<text x="410" y="554" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">R1 firewall</text>
+<text x="410" y="575" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">Allows TCP 80</text>
+<polyline points="410,589 410,683" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="566" y="529" width="186" height="60" rx="8" fill="#F4F7FB" stroke="#CDD8E5"/>
+<text x="659" y="554" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">SRV1 · published port</text>
+<text x="659" y="575" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">10.77.30.10:80</text>
+<polyline points="659,589 659,683" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="803" y="529" width="183" height="60" rx="8" fill="#FFFFFF" stroke="#CDD8E5"/>
+<text x="894" y="554" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">NGINX proxy</text>
+<text x="894" y="575" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">proxy:80</text>
+<polyline points="894,589 894,683" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1043" y="529" width="185" height="60" rx="8" fill="#FFFFFF" stroke="#CDD8E5"/>
+<text x="1135" y="554" font-size="18" text-anchor="middle" font-weight="700" fill="#13253D">Web backend</text>
+<text x="1135" y="575" font-size="14" text-anchor="middle" font-weight="400" fill="#435870">web:8080 · not published</text>
+<polyline points="1135,589 1135,683" fill="none" stroke="#CDD8E5" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="157,621 659,621" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="659,621 649.1,625.78 649.1,616.22" fill="#174CA0"/>
+<polyline points="659,621 894,621" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="894,621 884.1,625.78 884.1,616.22" fill="#174CA0"/>
+<polyline points="894,621 1135,621" fill="none" stroke="#174CA0" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1135,621 1125.1,625.78 1125.1,616.22" fill="#174CA0"/>
+<text x="283" y="612" font-size="15" text-anchor="middle" font-weight="700" fill="#174CA0">HTTP GET /</text>
+<text x="776" y="612" font-size="15" text-anchor="middle" font-weight="700" fill="#174CA0">Host → container:80</text>
+<text x="1014" y="612" font-size="15" text-anchor="middle" font-weight="700" fill="#174CA0">Proxy to web:8080</text>
+<polyline points="1135,675 894,675" fill="none" stroke="#087168" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="894,675 903.9,670.22 903.9,679.78" fill="#087168"/>
+<polyline points="894,675 659,675" fill="none" stroke="#087168" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="659,675 668.9,670.22 668.9,679.78" fill="#087168"/>
+<polyline points="659,675 157,675" fill="none" stroke="#087168" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="157,675 166.9,670.22 166.9,679.78" fill="#087168"/>
+<text x="1014" y="665" font-size="15" text-anchor="middle" font-weight="700" fill="#087168">Backend response</text>
+<text x="283" y="665" font-size="15" text-anchor="middle" font-weight="700" fill="#087168">HTTP response</text>
+<text x="48" y="753" font-size="15" text-anchor="start" font-weight="400" fill="#435870">R1 permits established/related return traffic. The backend is reachable through the proxy, not a directly published port.</text>
+</g>
+</svg>
