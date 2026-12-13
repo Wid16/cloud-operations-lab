@@ -63,3 +63,5 @@ For backup, I transferred **seven files** to Windows with SCP via the GNS3 VM ov
 - **Recover:** [Backup and recovery](docs/backup-and-recovery.md)
 
 **Limits:** This is a single-instance, IPv4-only lab with internal HTTP, not a production or high-availability deployment. Client TCP DNS forwarding was not isolated as a separate test. The repository contains selected configs and app source, not VM images, raw backups or private keys. Full restore was not tested; post-backup reconnection and regression testing, and verification of temporary SSH authorization removal, remain deferred.
+
+**AI assistance:** I built and tested the lab; an AI assistant also helped with configuration syntax and troubleshooting. It also helped draft and edit this documentation, render the topology and request-flow diagrams, and review the repository before publication. I checked the written results.
